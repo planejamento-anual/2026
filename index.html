@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Metas 2026</title>
+<meta name="description" content="Meu sistema de acompanhamento de metas para 2026"/>
+<meta name="theme-color" content="#C4547A"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Metas 2026"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#FDF5F7;--bg2:#F7EEF2;--surface:#FFFFFF;--surface2:#FBF0F4;
+  --border:rgba(196,84,122,0.10);--border-mid:rgba(196,84,122,0.18);--border-strong:rgba(27,79,114,0.20);
+  --text:#1A0D13;--text-muted:#6B4A57;--text-hint:#B08898;
+  --pink:#C4547A;--pink-dark:#9E3A5E;--pink-light:#FCEEF4;--pink-mid:#F5C6D8;
+  --blue:#1B4F72;--blue-mid:#2E86C1;--blue-light:#EAF4FB;
+  --green:#1A6641;--green-light:#E4F5EC;
+  --amber:#8B5E0A;--amber-light:#FEF3E0;
+  --radius:14px;--radius-sm:8px;--radius-xs:6px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.65;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(253,245,247,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;gap:12px;height:58px;overflow:hidden;}
+.nav-brand{font-family:'Playfair Display',serif;font-size:19px;color:var(--text);letter-spacing:-0.2px;flex-shrink:0;}
+.nav-brand span{color:var(--pink);}
+.nav-tabs{display:flex;gap:2px;flex:1;overflow:hidden;}
+.nav-tab{font-size:13px;font-weight:500;padding:7px 16px;border-radius:999px;border:none;background:transparent;color:var(--text-muted);cursor:pointer;transition:all 0.18s;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;}
+.nav-tab:hover{color:var(--text);background:var(--surface2);}
+.nav-tab.active{background:var(--pink);color:#fff;}
+.nav-date{font-size:12px;color:var(--text-hint);font-weight:400;flex-shrink:0;}
+
+/* ── PAGES ── */
+.page{display:none;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── HERO ── */
+.hero{max-width:880px;margin:0 auto;padding:3.5rem 2rem 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--pink);margin-bottom:14px;}
+.hero-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--pink);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.08;color:var(--text);letter-spacing:-1px;}
+.hero h1 em{font-style:italic;color:var(--pink);}
+.hero h1 strong{color:var(--blue);font-weight:600;}
+.hero-sub{margin-top:1rem;font-size:14px;color:var(--text-muted);font-weight:300;line-height:1.7;max-width:380px;}
+.hero-right{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:1rem;}
+.hero-stat-row{display:flex;align-items:center;justify-content:space-between;}
+.hero-stat-val{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--text);line-height:1;}
+.hero-stat-sub{font-size:11px;color:var(--text-hint);margin-top:1px;}
+.hero-divider{height:1px;background:var(--border);}
+.hero-next-rev{background:var(--pink-light);border-radius:var(--radius-sm);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;transition:opacity 0.15s;border:1px solid var(--pink-mid);}
+.hero-next-rev:hover{opacity:0.85;}
+.hero-next-rev-label{font-size:12px;color:var(--pink-dark);font-weight:500;}
+.hero-next-rev-sub{font-size:11px;color:var(--pink);margin-top:1px;}
+.hero-next-rev-btn{font-size:11px;padding:4px 12px;background:var(--pink);color:#fff;border:none;border-radius:999px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;white-space:nowrap;}
+
+/* ── STATS ── */
+.stats-row{max-width:880px;margin:0 auto;padding:1.5rem 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;transition:border-color 0.2s;}
+.stat-card:hover{border-color:var(--border-mid);}
+.stat-card.pink{background:var(--pink);border-color:transparent;}
+.stat-card.blue{background:var(--blue);border-color:transparent;}
+.stat-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-hint);margin-bottom:6px;font-weight:600;}
+.stat-card.pink .stat-label,.stat-card.blue .stat-label{color:rgba(255,255,255,0.6);}
+.stat-val{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--text);line-height:1;}
+.stat-card.pink .stat-val,.stat-card.blue .stat-val{color:#fff;}
+.stat-sub{font-size:11px;color:var(--text-muted);margin-top:3px;}
+.stat-card.pink .stat-sub,.stat-card.blue .stat-sub{color:rgba(255,255,255,0.65);}
+
+/* ── TRILHA ── */
+.trilha-wrap{max-width:880px;margin:0 auto;padding:0 2rem 1.5rem;}
+.trilha-box{background:var(--surface);border:1px solid var(--border-mid);border-radius:var(--radius);overflow:hidden;}
+.trilha-top{padding:1.1rem 1.5rem;background:linear-gradient(135deg,var(--blue) 0%,#2471A3 100%);display:flex;align-items:center;gap:14px;}
+.trilha-top-icon{font-size:26px;}
+.trilha-top-text{flex:1;}
+.trilha-top-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;line-height:1.2;}
+.trilha-top-sub{font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px;}
+.trilha-top-fase{font-size:11px;font-weight:600;padding:4px 12px;background:rgba(255,255,255,0.15);color:#fff;border-radius:999px;white-space:nowrap;}
+.trilha-fases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--border);}
+.fase{padding:1rem 1.25rem;border-right:1px solid var(--border);position:relative;}
+.fase:last-child{border-right:none;}
+.fase.ativa{background:var(--pink-light);}
+.fase-num{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-hint);margin-bottom:4px;}
+.fase.ativa .fase-num{color:var(--pink);}
+.fase-periodo{font-size:11px;color:var(--text-hint);margin-bottom:6px;}
+.fase.ativa .fase-periodo{color:var(--pink);}
+.fase-titulo{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.fase-desc{font-size:12px;color:var(--text-muted);line-height:1.5;}
+.fase-agora{position:absolute;top:10px;right:10px;font-size:10px;background:var(--pink);color:#fff;padding:2px 8px;border-radius:999px;font-weight:600;}
+
+/* trilha body com acordeão por frente */
+.trilha-body{padding:1.25rem 1.5rem;}
+.trilha-frente{margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;}
+.trilha-frente-header{padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;background:var(--bg);transition:background 0.15s;}
+.trilha-frente-header:hover{background:var(--surface2);}
+.trilha-frente-titulo{font-size:13px;font-weight:600;color:var(--text);flex:1;}
+.trilha-frente-count{font-size:11px;color:var(--text-hint);}
+.trilha-frente-chev{font-size:13px;color:var(--text-hint);transition:transform 0.2s;}
+.trilha-frente.open .trilha-frente-chev{transform:rotate(180deg);}
+.trilha-frente-body{display:none;padding:6px 14px 10px;}
+.trilha-frente.open .trilha-frente-body{display:block;}
+.marco{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s;font-size:13px;color:var(--text-muted);}
+.marco:last-child{border-bottom:none;}
+.marco-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border-mid);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.marco.done .marco-check{background:var(--green);border-color:var(--green);}
+.marco.done .marco-check::after{content:'✓';color:#fff;font-size:10px;font-weight:700;}
+.marco.done span{text-decoration:line-through;color:var(--text-hint);}
+.trilha-lk{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.trilha-lk-label{font-size:13px;color:var(--text-muted);flex-shrink:0;}
+.trilha-lk-val{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--blue);margin-right:4px;}
+.trilha-lk-input{font-size:13px;padding:7px 12px;border:1px solid var(--border-mid);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;outline:none;width:160px;transition:border-color 0.15s;}
+.trilha-lk-input:focus{border-color:var(--pink);}
+.trilha-lk-btn{padding:7px 16px;font-size:13px;font-weight:600;background:var(--pink);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:opacity 0.15s;}
+.trilha-lk-btn:hover{opacity:0.85;}
+
+/* ── SECTION / BUSCA ── */
+.section{max-width:880px;margin:0 auto;padding:0 2rem 2.5rem;}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px;flex-wrap:wrap;}
+.sec-title{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-hint);}
+.sec-head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.search-input{font-size:13px;padding:5px 12px;border:1px solid var(--border-mid);border-radius:999px;background:var(--surface);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;outline:none;width:160px;transition:border-color 0.15s;}
+.search-input:focus{border-color:var(--pink);}
+.filters{display:flex;gap:5px;flex-wrap:wrap;}
+.filter{font-size:12px;font-weight:500;padding:4px 13px;border-radius:999px;border:1px solid var(--border-mid);background:transparent;color:var(--text-muted);cursor:pointer;transition:all 0.15s;font-family:'Plus Jakarta Sans',sans-serif;}
+.filter:hover{border-color:var(--pink);color:var(--pink);}
+.filter.on{background:var(--pink);color:#fff;border-color:var(--pink);}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--text-hint);font-size:14px;}
+.empty-state-emoji{font-size:2rem;margin-bottom:8px;}
+
+/* ── META CARD ── */
+.metas-list{display:flex;flex-direction:column;gap:6px;}
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color 0.2s,box-shadow 0.2s;animation:fadeUp 0.35s ease both;}
+.mc:hover{border-color:var(--border-mid);}
+.mc.open{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-light);}
+.mc-header{display:grid;grid-template-columns:46px 1fr auto auto auto;align-items:center;gap:12px;padding:0.9rem 1.25rem;cursor:pointer;}
+.mc-emoji{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.mc-title{font-size:14px;font-weight:600;color:var(--text);}
+.mc-sub{font-size:12px;color:var(--text-muted);margin-top:1px;}
+.mc-prog-mini{width:72px;text-align:right;}
+.mc-prog-pct{font-size:11px;color:var(--text-hint);margin-bottom:3px;}
+.mc-prog-bar{height:3px;background:var(--bg2);border-radius:999px;overflow:hidden;}
+.mc-prog-fill{height:100%;border-radius:999px;transition:width 0.5s ease;}
+.badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;letter-spacing:0.3px;}
+.b-green{background:var(--green-light);color:var(--green);}
+.b-amber{background:var(--amber-light);color:var(--amber);}
+.b-blue{background:var(--blue-light);color:var(--blue);}
+.b-gray{background:var(--bg2);color:var(--text-muted);}
+.b-pink{background:var(--pink-light);color:var(--pink-dark);}
+.mc-chev{font-size:14px;color:var(--text-hint);transition:transform 0.2s;flex-shrink:0;}
+.mc.open .mc-chev{transform:rotate(180deg);}
+.mc-body{display:none;padding:0 1.25rem 1.25rem;border-top:1px solid var(--border);}
+.mc.open .mc-body{display:block;}
+.mc-dica{background:linear-gradient(135deg,var(--pink-light),var(--blue-light));border-radius:var(--radius-sm);padding:10px 14px;font-size:12px;color:var(--blue);line-height:1.6;display:flex;gap:8px;align-items:flex-start;margin-top:1rem;}
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem;}
+.mc-sec-label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-hint);margin-bottom:8px;}
+.prog-nums{display:flex;align-items:baseline;gap:6px;margin-bottom:6px;}
+.prog-big{font-family:'Playfair Display',serif;font-size:2rem;color:var(--text);line-height:1;}
+.prog-of{font-size:13px;color:var(--text-muted);}
+.prog-bar{height:7px;background:var(--bg2);border-radius:999px;overflow:hidden;margin-bottom:5px;}
+.prog-fill{height:100%;border-radius:999px;transition:width 0.6s ease;}
+.prog-pct-label{font-size:11px;color:var(--text-hint);}
+.upd-row{display:flex;gap:6px;margin-top:10px;}
+.upd-input{flex:1;font-size:13px;padding:7px 11px;border:1px solid var(--border-mid);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color 0.15s;}
+.upd-input:focus{border-color:var(--pink);}
+.upd-btn{padding:7px 14px;font-size:12px;font-weight:600;background:var(--pink);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;}
+.steps{list-style:none;}
+.step{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-muted);cursor:pointer;}
+.step:last-child{border-bottom:none;}
+.step-ck{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--border-mid);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.step.done .step-ck{background:var(--pink);border-color:var(--pink);}
+.step.done .step-ck::after{content:'✓';color:#fff;font-size:9px;font-weight:700;}
+.step.done .step-txt{text-decoration:line-through;color:var(--text-hint);}
+.nota-area{width:100%;min-height:78px;font-size:12px;padding:9px 11px;border:1px solid var(--border-mid);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;resize:vertical;outline:none;transition:border-color 0.15s;line-height:1.6;}
+.nota-area:focus{border-color:var(--pink);}
+.nota-row{display:flex;align-items:center;gap:8px;margin-top:7px;}
+.nota-save{font-size:12px;font-weight:500;padding:5px 14px;background:transparent;border:1px solid var(--border-mid);border-radius:var(--radius-sm);cursor:pointer;color:var(--text-muted);font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.15s;}
+.nota-save:hover{background:var(--surface2);color:var(--text);}
+.nota-ok{font-size:11px;color:var(--green);opacity:0;transition:opacity 0.3s;}
+
+/* ── ROTINA ── */
+.rotina-wrap{max-width:880px;margin:0 auto;padding:2rem 2rem 3rem;}
+.rotina-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem;}
+.rotina-cal-box,.rotina-hab-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;}
+.rotina-box-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text);margin-bottom:1rem;}
+.cal-nav-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.cal-month-name{font-size:13px;font-weight:600;color:var(--text);}
+.cal-arrow{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-mid);background:transparent;cursor:pointer;font-size:14px;color:var(--text-muted);display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.cal-arrow:hover{background:var(--surface2);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cal-dow{font-size:10px;text-align:center;color:var(--text-hint);font-weight:600;padding-bottom:4px;}
+.cal-d{aspect-ratio:1;border-radius:6px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:11px;cursor:pointer;transition:all 0.15s;color:var(--text-muted);}
+.cal-d:hover{background:var(--surface2);}
+.cal-d.today{border-color:var(--pink);color:var(--pink);font-weight:600;}
+.cal-d.has-t{background:var(--green-light);color:var(--green);font-weight:600;}
+.cal-d.has-t.today{border-color:var(--green);}
+.cal-d.out{opacity:0.25;cursor:default;}
+.cal-d-dot{width:3px;height:3px;border-radius:50%;background:var(--pink);margin-top:1px;}
+.cal-legend{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.cal-leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);}
+.cal-leg-dot{width:10px;height:10px;border-radius:2px;}
+.hab-list{display:flex;flex-direction:column;gap:6px;}
+.hab-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--border);font-size:13px;color:var(--text-muted);cursor:pointer;transition:all 0.18s;-webkit-tap-highlight-color:transparent;}
+.hab-item:hover{border-color:var(--border-mid);}
+.hab-item.done{background:var(--green-light);border-color:rgba(26,102,65,0.2);color:var(--green);}
+.hab-ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border-mid);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.hab-item.done .hab-ck{background:var(--green);border-color:var(--green);}
+.hab-item.done .hab-ck::after{content:'✓';color:#fff;font-size:11px;font-weight:700;}
+.hab-emoji{font-size:18px;flex-shrink:0;}
+.hab-streak{margin-left:auto;font-size:11px;color:var(--text-hint);font-weight:600;}
+.hab-item.done .hab-streak{color:var(--green);}
+
+/* ── PLANEJAMENTO ── */
+.plan-wrap{max-width:880px;margin:0 auto;padding:2rem 2rem 3rem;}
+.plan-month-nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.5rem;}
+.plan-m-btn{font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid var(--border-mid);background:transparent;color:var(--text-muted);cursor:pointer;transition:all 0.15s;font-family:'Plus Jakarta Sans',sans-serif;}
+.plan-m-btn:hover{border-color:var(--pink);color:var(--pink);}
+.plan-m-btn.on{background:var(--pink);color:#fff;border-color:var(--pink);}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.plan-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;}
+.plan-card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px;}
+.plan-ta{width:100%;font-size:12px;padding:9px 11px;min-height:100px;border:1px solid var(--border-mid);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;resize:vertical;outline:none;line-height:1.6;transition:border-color 0.15s;}
+.plan-ta:focus{border-color:var(--pink);}
+.plan-save{margin-top:8px;font-size:12px;font-weight:600;padding:6px 14px;background:var(--pink);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:opacity 0.15s;}
+.plan-save:hover{opacity:0.85;}
+
+/* ── REVISÕES ── */
+.rev-wrap{max-width:880px;margin:0 auto;padding:2rem 2rem 4rem;}
+.rev-hero{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;margin-bottom:2rem;padding:2rem;background:var(--blue);border-radius:var(--radius);}
+.rev-hero-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:#fff;line-height:1.15;margin-bottom:6px;}
+.rev-hero-title em{font-style:italic;color:var(--pink-mid);}
+.rev-hero-sub{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.6;}
+.rev-nova-btn{padding:11px 22px;font-size:13px;font-weight:700;background:var(--pink);color:#fff;border:none;border-radius:999px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:opacity 0.15s;white-space:nowrap;}
+.rev-nova-btn:hover{opacity:0.85;}
+.rev-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:2rem;}
+.rev-stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;}
+.rev-stat-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-hint);margin-bottom:6px;}
+.rev-stat-val{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--text);line-height:1;}
+.rev-stat-sub{font-size:11px;color:var(--text-muted);margin-top:3px;}
+.rev-timeline{position:relative;}
+.rev-timeline::before{content:'';position:absolute;left:19px;top:0;bottom:0;width:1px;background:var(--border-mid);}
+.rev-entry{position:relative;padding-left:54px;margin-bottom:14px;animation:fadeUp 0.35s ease both;}
+.rev-dot{position:absolute;left:11px;top:19px;width:18px;height:18px;border-radius:50%;background:var(--pink-light);border:2px solid var(--pink);z-index:1;}
+.rev-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color 0.2s;}
+.rev-card:hover{border-color:var(--border-mid);}
+.rev-card.open{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-light);}
+.rev-card-header{padding:1rem 1.25rem;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.rev-card-date{font-size:11px;color:var(--pink);font-weight:700;letter-spacing:0.4px;margin-bottom:3px;}
+.rev-card-prio{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.rev-card-prev{font-size:12px;color:var(--text-muted);line-height:1.5;}
+.rev-chev{font-size:14px;color:var(--text-hint);transition:transform 0.2s;flex-shrink:0;margin-top:2px;}
+.rev-card.open .rev-chev{transform:rotate(180deg);}
+.rev-card-body{display:none;padding:0 1.25rem 1.25rem;border-top:1px solid var(--border);}
+.rev-card.open .rev-card-body{display:block;}
+.rev-campos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1rem;}
+.rev-campo{background:var(--bg);border-radius:var(--radius-sm);padding:11px 13px;}
+.rev-campo.full{grid-column:1/-1;background:var(--pink-light);border:1px solid var(--pink-mid);}
+.rev-campo-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-hint);margin-bottom:5px;}
+.rev-campo.full .rev-campo-label{color:var(--pink-dark);}
+.rev-campo-txt{font-size:13px;color:var(--text-muted);line-height:1.6;white-space:pre-wrap;}
+.rev-campo.full .rev-campo-txt{color:var(--blue);font-weight:600;}
+.rev-card-actions{display:flex;justify-content:flex-end;margin-top:10px;}
+.rev-del{font-size:12px;padding:4px 12px;background:transparent;border:1px solid var(--border-mid);border-radius:var(--radius-sm);cursor:pointer;color:var(--text-hint);font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.15s;}
+.rev-del:hover{background:#FCEBEB;color:#A32D2D;border-color:#F09595;}
+.rev-vazia{text-align:center;padding:4rem 2rem;}
+.rev-vazia-emoji{font-size:3rem;margin-bottom:1rem;}
+.rev-vazia-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text);margin-bottom:8px;}
+.rev-vazia-sub{font-size:14px;color:var(--text-muted);}
+
+/* ── CONQUISTAS ── */
+.wins-wrap{max-width:880px;margin:0 auto;padding:2rem 2rem 4rem;}
+.wins-hero{background:linear-gradient(135deg,var(--pink) 0%,var(--pink-dark) 50%,#7B1A3E 100%);border-radius:var(--radius);padding:2.5rem;margin-bottom:2rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;}
+.wins-hero-title{font-family:'Playfair Display',serif;font-size:2rem;color:#fff;line-height:1.15;margin-bottom:8px;}
+.wins-hero-title em{font-style:italic;color:var(--pink-mid);}
+.wins-hero-sub{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;}
+.wins-hero-count{text-align:center;}
+.wins-hero-num{font-family:'Playfair Display',serif;font-size:3.5rem;color:#fff;line-height:1;}
+.wins-hero-num-label{font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px;}
+.wins-section-title{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-hint);margin-bottom:14px;}
+.wins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:2.5rem;}
+.win-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s;animation:fadeUp 0.4s ease both;}
+.win-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--blue-mid));}
+.win-card:hover{border-color:var(--border-mid);transform:translateY(-2px);}
+.win-card.user-added::before{background:linear-gradient(90deg,var(--green),#27AE60);}
+.win-emoji{font-size:2rem;margin-bottom:10px;display:block;}
+.win-titulo{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.win-desc{font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:10px;}
+.win-meta{display:flex;align-items:center;justify-content:space-between;}
+.win-data{font-size:11px;color:var(--text-hint);}
+.win-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--green-light);color:var(--green);letter-spacing:0.3px;}
+.win-card.user-added .win-badge{background:var(--blue-light);color:var(--blue);}
+.wins-add-area{background:var(--surface);border:1.5px dashed var(--border-mid);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem;}
+.wins-add-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:1rem;}
+.wins-add-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;}
+.wins-add-input{font-size:13px;padding:8px 12px;border:1px solid var(--border-mid);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color 0.15s;width:100%;}
+.wins-add-input:focus{border-color:var(--pink);}
+.wins-add-btn{padding:8px 18px;font-size:13px;font-weight:700;background:var(--pink);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:opacity 0.15s;white-space:nowrap;}
+.wins-add-btn:hover{opacity:0.85;}
+.win-del{position:absolute;top:10px;right:10px;font-size:11px;padding:2px 8px;background:transparent;border:1px solid var(--border-mid);border-radius:999px;cursor:pointer;color:var(--text-hint);font-family:'Plus Jakarta Sans',sans-serif;opacity:0;transition:opacity 0.15s;}
+.win-card:hover .win-del{opacity:1;}
+.win-del:hover{background:#FCEBEB;color:#A32D2D;border-color:#F09595;}
+
+/* confete */
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+.confetti-piece{position:fixed;top:0;width:10px;height:10px;border-radius:2px;animation:confettiFall 2.5s ease-in forwards;pointer-events:none;z-index:9999;}
+
+/* ── BACKUP ── */
+.backup-bar{max-width:880px;margin:0 auto;padding:0 2rem 1rem;display:flex;justify-content:flex-end;gap:8px;}
+.bk-btn{font-size:11px;font-weight:600;padding:5px 14px;border-radius:999px;border:1px solid var(--border-mid);background:transparent;color:var(--text-muted);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.15s;display:flex;align-items:center;gap:5px;}
+.bk-btn:hover{border-color:var(--pink);color:var(--pink);}
+.bk-btn.import{border-color:var(--blue);color:var(--blue);}
+.bk-btn.import:hover{background:var(--blue-light);}
+
+/* ── MODAIS ── */
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(26,13,19,0.55);display:none;align-items:center;justify-content:center;padding:1rem;}
+.overlay.open{display:flex;}
+.modal{background:var(--surface);border-radius:var(--radius);padding:1.75rem;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text);margin-bottom:4px;}
+.modal-sub{font-size:13px;color:var(--text-muted);margin-bottom:1.5rem;}
+.modal-qs{display:flex;flex-direction:column;gap:1rem;}
+.mq-label{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px;}
+.mq-ta{width:100%;font-size:13px;padding:10px 12px;min-height:70px;border:1px solid var(--border-mid);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;resize:vertical;outline:none;transition:border-color 0.15s;line-height:1.6;}
+.mq-ta:focus{border-color:var(--pink);}
+.modal-btns{display:flex;gap:10px;margin-top:1.5rem;}
+.btn-main{flex:1;padding:11px;font-size:14px;font-weight:700;background:var(--pink);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;}
+.btn-sec{padding:11px 20px;font-size:14px;background:transparent;border:1px solid var(--border-mid);border-radius:var(--radius-sm);cursor:pointer;color:var(--text-muted);font-family:'Plus Jakarta Sans',sans-serif;}
+.cal-modal{position:fixed;inset:0;z-index:200;background:rgba(26,13,19,0.55);display:none;align-items:center;justify-content:center;padding:1rem;}
+.cal-modal.open{display:flex;}
+.cal-modal-box{background:var(--surface);border-radius:var(--radius);padding:1.5rem;width:100%;max-width:360px;}
+.cal-modal-date{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--text);margin-bottom:1rem;}
+.cal-check-list{list-style:none;}
+.cal-check-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer;font-size:14px;color:var(--text-muted);-webkit-tap-highlight-color:transparent;}
+.cal-check-item:last-child{border-bottom:none;}
+.c-ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border-mid);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.cal-check-item.on .c-ck{background:var(--pink);border-color:var(--pink);}
+.cal-check-item.on .c-ck::after{content:'✓';color:#fff;font-size:11px;font-weight:700;}
+.cal-check-item.on{color:var(--text);}
+.cal-modal-close{margin-top:1rem;width:100%;padding:12px;font-size:14px;font-weight:600;background:var(--blue);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;}
+
+/* ── BANNER DIA 1 ── */
+.plan-banner{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;background:var(--blue);border-radius:var(--radius);padding:1.25rem 1.5rem;max-width:320px;box-shadow:0 8px 32px rgba(27,79,114,0.35);display:none;}
+.plan-banner.show{display:block;animation:slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1) both;}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.plan-banner-emoji{font-size:1.8rem;margin-bottom:8px;display:block;}
+.plan-banner-title{font-family:'Playfair Display',serif;font-size:1rem;color:#fff;margin-bottom:4px;}
+.plan-banner-sub{font-size:12px;color:rgba(255,255,255,0.7);line-height:1.5;margin-bottom:12px;}
+.plan-banner-btns{display:flex;gap:8px;}
+.plan-banner-ok{flex:1;padding:9px;font-size:12px;font-weight:700;background:var(--pink);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;}
+.plan-banner-later{padding:9px 14px;font-size:12px;background:transparent;border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.7);border-radius:var(--radius-sm);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  nav{padding:0 1rem;height:52px;gap:8px;}
+  .nav-brand{font-size:16px;}
+  .nav-date{display:none;}
+  .nav-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px;flex:1;}
+  .nav-tabs::-webkit-scrollbar{display:none;}
+  .nav-tab{padding:6px 12px;font-size:12px;white-space:nowrap;flex-shrink:0;}
+  .hero{grid-template-columns:1fr;padding:1.25rem 1rem 0;gap:1rem;}
+  .hero h1{font-size:2rem;}
+  .hero-sub{font-size:13px;}
+  .hero-right{margin-top:0;padding:1rem;}
+  .hero-stat-val{font-size:1.6rem;}
+  .stats-row{grid-template-columns:repeat(2,1fr);padding:0.75rem 1rem;}
+  .stat-val{font-size:1.6rem;}
+  .backup-bar{padding:0 1rem 1rem;}
+  .trilha-wrap,.section{padding-left:1rem;padding-right:1rem;}
+  .trilha-top{padding:1rem;}
+  .trilha-top-title{font-size:0.95rem;}
+  .trilha-top-fase{display:none;}
+  .trilha-fases{grid-template-columns:1fr;}
+  .fase{padding:0.9rem 1rem;}
+  .trilha-body{padding:1rem;}
+  .trilha-lk{flex-wrap:wrap;}
+  .trilha-lk-input{width:100%;}
+  .sec-head{flex-direction:column;align-items:flex-start;}
+  .sec-head-right{width:100%;}
+  .search-input{width:100%;}
+  .mc-header{grid-template-columns:40px 1fr auto;}
+  .mc-prog-mini{display:none;}
+  .mc-grid{grid-template-columns:1fr;}
+  .upd-row{flex-direction:column;}
+  .upd-btn{width:100%;padding:10px;}
+  .rotina-wrap{padding:1rem 1rem 2rem;}
+  .rotina-grid{grid-template-columns:1fr;}
+  .cal-d{font-size:10px;}
+  .plan-wrap{padding:1rem 1rem 2rem;}
+  .plan-grid{grid-template-columns:1fr;}
+  .plan-month-nav{gap:4px;}
+  .plan-m-btn{font-size:11px;padding:4px 10px;}
+  .rev-wrap{padding:1rem 1rem 2rem;}
+  .rev-hero{grid-template-columns:1fr;padding:1.5rem;}
+  .rev-hero-title{font-size:1.4rem;}
+  .rev-nova-btn{width:100%;text-align:center;}
+  .rev-stats{grid-template-columns:1fr 1fr;}
+  .rev-campos{grid-template-columns:1fr;}
+  .rev-campo.full{grid-column:1;}
+  .rev-entry{padding-left:40px;}
+  .rev-dot{left:8px;}
+  .rev-timeline::before{left:15px;}
+  .wins-wrap{padding:1rem 1rem 3rem;}
+  .wins-hero{grid-template-columns:1fr;padding:1.5rem;}
+  .wins-hero-title{font-size:1.4rem;}
+  .wins-hero-count{display:flex;align-items:baseline;gap:8px;}
+  .wins-hero-num{font-size:2.5rem;}
+  .wins-add-grid{grid-template-columns:1fr;}
+  .wins-add-btn{width:100%;}
+  .modal{padding:1.25rem;}
+  .modal-title{font-size:1.2rem;}
+  .cal-modal-box{padding:1.25rem;}
+  .plan-banner{left:1rem;right:1rem;bottom:1rem;max-width:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Metas <span>2026</span></span>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="go('dash',this)">Painel</button>
+    <button class="nav-tab" onclick="go('rotina',this)">Rotina</button>
+    <button class="nav-tab" onclick="go('plan',this)">Planejamento</button>
+    <button class="nav-tab" onclick="go('rev',this)">Revisões</button>
+    <button class="nav-tab" onclick="go('wins',this)">Conquistas</button>
+  </div>
+  <span class="nav-date" id="nav-date"></span>
+</nav>
+
+<!-- ═══════════ PAINEL ═══════════ -->
+<div id="pg-dash" class="page active">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Acompanhamento 2026</div>
+      <h1>Foco em<br><em>carreira.</em><br><strong>Consistência</strong><br>no resto.</h1>
+      <p class="hero-sub">Horários flexíveis são uma vantagem rara — use com intenção. Cada quinzena revisada é uma rota corrigida antes de virar problema.</p>
+    </div>
+    <div class="hero-right">
+      <div>
+        <div class="hero-stat-row">
+          <div>
+            <div style="font-size:11px;color:var(--text-hint);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px;">Treinos</div>
+            <div class="hero-stat-val" id="h-treinos">64</div>
+            <div class="hero-stat-sub">de 220 no ano</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:var(--text-hint);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px;">POC de IA</div>
+            <div class="hero-stat-val" id="h-poc">0</div>
+            <div class="hero-stat-sub">% concluída</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-next-rev" onclick="abrirRev()">
+        <div>
+          <div class="hero-next-rev-label">🔄 Revisão quinzenal</div>
+          <div class="hero-next-rev-sub" id="h-rev-sub">Nenhuma feita ainda — faça a primeira!</div>
+        </div>
+        <button class="hero-next-rev-btn">Revisar →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card pink"><div class="stat-label">Progresso geral</div><div class="stat-val" id="s-geral">—</div><div class="stat-sub">metas mensuráveis</div></div>
+    <div class="stat-card blue"><div class="stat-label">Dias restantes</div><div class="stat-val" id="s-dias">—</div><div class="stat-sub">até 31 de dezembro</div></div>
+    <div class="stat-card"><div class="stat-label">Passos feitos</div><div class="stat-val" id="s-steps">—</div><div class="stat-sub">ações concluídas</div></div>
+    <div class="stat-card"><div class="stat-label">Revisões</div><div class="stat-val" id="s-revs">—</div><div class="stat-sub">de 24 no ano</div></div>
+  </div>
+
+  <div class="backup-bar">
+    <button class="bk-btn" onclick="exportarDados()">⬇ Exportar dados</button>
+    <button class="bk-btn import" onclick="document.getElementById('import-file').click()">⬆ Importar dados</button>
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="importarDados(event)"/>
+  </div>
+
+  <div class="trilha-wrap">
+    <div class="sec-head" style="margin-bottom:12px;"><span class="sec-title">Trilha de carreira — prioridade 1</span></div>
+    <div class="trilha-box">
+      <div class="trilha-top">
+        <div class="trilha-top-icon">🚀</div>
+        <div class="trilha-top-text">
+          <div class="trilha-top-title">Certificação · Comunidade · POC de IA — três frentes, uma profissional em evolução</div>
+          <div class="trilha-top-sub">Certificação tem deadline fixo: 5 de agosto. As outras duas correm em paralelo.</div>
+        </div>
+        <span class="trilha-top-fase">3 frentes ativas</span>
+      </div>
+      <div class="trilha-fases">
+        <div class="fase ativa">
+          <div class="fase-agora">Deadline</div>
+          <div class="fase-num">Frente 1</div>
+          <div class="fase-periodo">Agora → 5 de agosto</div>
+          <div class="fase-titulo">Claude Certified Architect</div>
+          <div class="fase-desc">Certificação com data fixada. Montar plano de estudos agora e executar sem interrupção até a prova.</div>
+        </div>
+        <div class="fase ativa">
+          <div class="fase-agora">Conquista ✓</div>
+          <div class="fase-num">Frente 2</div>
+          <div class="fase-periodo">Ao longo do ano</div>
+          <div class="fase-titulo">Comunidade de Qualidade</div>
+          <div class="fase-desc">Comunidade já criada e ativa! Foco agora em novos conteúdos e novas possibilidades para crescer.</div>
+        </div>
+        <div class="fase ativa">
+          <div class="fase-agora">Contínuo</div>
+          <div class="fase-num">Frente 3</div>
+          <div class="fase-periodo">Ao longo do ano</div>
+          <div class="fase-titulo">POC de IA — Google</div>
+          <div class="fase-desc">Contexto → casos → automação → self healing → relatórios. Cinco módulos, uma POC completa.</div>
+        </div>
+      </div>
+      <div class="trilha-body">
+        <div class="trilha-lk">
+          <span class="trilha-lk-label">% da POC concluída:</span>
+          <span class="trilha-lk-val" id="lk-val">0</span><span style="font-size:13px;color:var(--text-muted);">%</span>
+          <input class="trilha-lk-input" type="number" id="lk-input" placeholder="Atualizar % da POC..." min="0" max="100"/>
+          <button class="trilha-lk-btn" onclick="salvarLK()">Salvar</button>
+        </div>
+        <div style="margin-top:1rem;" id="trilha-frentes-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <span class="sec-title">Outras metas</span>
+      <div class="sec-head-right">
+        <input class="search-input" id="search-metas" placeholder="🔍 Buscar meta..." oninput="renderMetas()"/>
+        <div class="filters">
+          <button class="filter on" onclick="setF('all',this)">Todas</button>
+          <button class="filter" onclick="setF('prog',this)">Progresso</button>
+          <button class="filter" onclick="setF('habit',this)">Hábitos</button>
+          <button class="filter" onclick="setF('pend',this)">Pendentes</button>
+        </div>
+      </div>
+    </div>
+    <div class="metas-list" id="metas-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════ ROTINA ═══════════ -->
+<div id="pg-rotina" class="page">
+  <div class="rotina-wrap">
+    <div class="sec-title" style="margin-bottom:4px;">Rotina diária</div>
+    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--text);margin-bottom:1.5rem;">O que você fez <em style="color:var(--pink);">hoje?</em></div>
+    <div class="rotina-grid">
+      <div class="rotina-cal-box">
+        <div class="rotina-box-title">Calendário</div>
+        <div class="cal-nav-row">
+          <button class="cal-arrow" onclick="calNav(-1)">&#8592;</button>
+          <span class="cal-month-name" id="cal-title"></span>
+          <button class="cal-arrow" onclick="calNav(1)">&#8594;</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-legend">
+          <div class="cal-leg"><div class="cal-leg-dot" style="background:var(--green-light);border:1px solid var(--green)"></div>Treino</div>
+          <div class="cal-leg"><div class="cal-leg-dot" style="background:var(--pink-light);border:1px solid var(--pink-mid)"></div>Notas</div>
+          <div class="cal-leg"><div class="cal-leg-dot" style="border:1.5px solid var(--pink)"></div>Hoje</div>
+        </div>
+      </div>
+      <div class="rotina-hab-box">
+        <div class="rotina-box-title">Hábitos de hoje</div>
+        <div class="hab-list" id="hab-list"></div>
+        <div style="margin-top:1rem;font-size:11px;color:var(--text-hint);">Toque para marcar. Reset automático todo dia.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PLANEJAMENTO ═══════════ -->
+<div id="pg-plan" class="page">
+  <div class="plan-wrap">
+    <div style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--text);margin-bottom:4px;" id="plan-mes-label"></div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:1.25rem;">Todo dia 1 — 1 hora para planejar o mês inteiro.</div>
+    <div class="plan-month-nav" id="plan-month-nav"></div>
+    <div class="plan-grid" id="plan-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════ REVISÕES ═══════════ -->
+<div id="pg-rev" class="page">
+  <div class="rev-wrap">
+    <div class="rev-hero">
+      <div>
+        <div class="rev-hero-title">O que você aprendeu<br>sobre <em>você mesma.</em></div>
+        <div class="rev-hero-sub">Cada revisão quinzenal é 15 minutos de diagnóstico honesto.<br>Sem julgamento — só ajuste de rota.</div>
+      </div>
+      <button class="rev-nova-btn" onclick="abrirRev()">+ Nova revisão</button>
+    </div>
+    <div class="rev-stats" id="rev-stats"></div>
+    <div class="sec-title" style="margin-bottom:14px;">Histórico</div>
+    <div class="rev-timeline" id="rev-timeline"></div>
+  </div>
+</div>
+
+<!-- ═══════════ CONQUISTAS ═══════════ -->
+<div id="pg-wins" class="page">
+  <div class="wins-wrap">
+    <div class="wins-hero">
+      <div>
+        <div class="wins-hero-title">Tudo que você já<br><em>conquistou.</em></div>
+        <div class="wins-hero-sub">Cada item aqui é prova de que você segue em frente.<br>Volte aqui sempre que precisar de impulso.</div>
+      </div>
+      <div class="wins-hero-count">
+        <div class="wins-hero-num" id="wins-count">—</div>
+        <div class="wins-hero-num-label">conquistas em 2026</div>
+      </div>
+    </div>
+    <div class="wins-add-area">
+      <div class="wins-add-title">+ Registrar nova conquista</div>
+      <div class="wins-add-grid">
+        <input class="wins-add-input" id="win-titulo-input" placeholder="O que você conquistou?"/>
+        <input class="wins-add-input" id="win-desc-input" placeholder="Descreva em uma frase..."/>
+        <button class="wins-add-btn" onclick="addWin()">Registrar 🎉</button>
+      </div>
+    </div>
+    <div class="wins-section-title">Marcos do ano</div>
+    <div class="wins-grid" id="wins-grid"></div>
+  </div>
+</div>
+
+<!-- BANNER DIA 1 -->
+<div class="plan-banner" id="plan-banner">
+  <span class="plan-banner-emoji">📅</span>
+  <div class="plan-banner-title">Hora de planejar o mês!</div>
+  <div class="plan-banner-sub">É dia 1 de <span id="plan-banner-mes"></span>. Reserve 1 hora para definir suas prioridades e manter tudo nos trilhos.</div>
+  <div class="plan-banner-btns">
+    <button class="plan-banner-ok" onclick="irParaPlano()">Planejar agora →</button>
+    <button class="plan-banner-later" onclick="dispensarBanner()">Depois</button>
+  </div>
+</div>
+
+<!-- MODAL REVISÃO -->
+<div class="overlay" id="rev-modal">
+  <div class="modal">
+    <div class="modal-title">Revisão quinzenal</div>
+    <div class="modal-sub" id="rev-modal-data"></div>
+    <div class="modal-qs">
+      <div><div class="mq-label">🎯 O que avancei desde a última revisão?</div><textarea class="mq-ta" id="mq-avancei" placeholder="Liste o que você fez, por menor que pareça..."></textarea></div>
+      <div><div class="mq-label">🚧 O que travou ou não aconteceu?</div><textarea class="mq-ta" id="mq-travou" placeholder="Sem julgamento — só diagnóstico..."></textarea></div>
+      <div><div class="mq-label">🔧 O que vou ajustar nas próximas 2 semanas?</div><textarea class="mq-ta" id="mq-ajuste" placeholder="Uma ação concreta para cada coisa que travou..."></textarea></div>
+      <div><div class="mq-label">⚡ Prioridade número 1 agora</div><textarea class="mq-ta" id="mq-prio" style="min-height:52px;" placeholder="Só uma coisa..."></textarea></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-main" onclick="salvarRev()">Salvar revisão</button>
+      <button class="btn-sec" onclick="fecharRev()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CALENDÁRIO -->
+<div class="cal-modal" id="cal-modal">
+  <div class="cal-modal-box">
+    <div class="cal-modal-date" id="cal-modal-date"></div>
+    <ul class="cal-check-list" id="cal-check-list"></ul>
+    <button class="cal-modal-close" onclick="fecharCalModal()">Fechar</button>
+  </div>
+</div>
+
+<script>
+const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const today=new Date();
+const todayStr=today.toISOString().slice(0,10);
+
+// ─── METAS ───────────────────────────────────────────────────────────────────
+const METAS=[
+  {id:"treino",emoji:"💪",bg:"#E4F5EC",titulo:"Treinar 220 dias no ano",sub:"5× por semana — margem pequena, zero semana zerada",status:"prog",badge:"Em andamento",bc:"b-green",
+   progresso:64,meta:220,unidade:"treinos",
+   dica:"Com 153 dias úteis restantes + alguns sábados, dá pra chegar em 220 — mas a margem é pequena. Nenhuma semana zerada.",
+   passos:["Treinar todo dia útil sem exceção","Usar sábados para compensar faltas","Marcar no calendário diariamente","Chegar em 130 treinos até agosto","Completar 220 no ano"]},
+  {id:"corrida",emoji:"🏃",bg:"#EAF4FB",titulo:"Correr a Volta da Pampulha",sub:"18 km — definir data-alvo é o primeiro passo",status:"pend",badge:"Pendente",bc:"b-gray",
+   progresso:0,meta:1,unidade:"corrida",
+   dica:"Sem data não é meta, é sonho. Pesquise as datas, escolha uma e coloque na agenda hoje.",
+   passos:["Pesquisar datas de corridas na Pampulha","Definir data e colocar na agenda","Montar plano de 12 semanas","Treinos longos nos fins de semana","Fazer uma corrida de 10km antes","Correr os 18km!"]},
+  {id:"livros",emoji:"📚",bg:"#FEF3E0",titulo:"Ler 1 livro por mês",sub:"Meta ajustada — 10 livros no ano (3 já lidos)",status:"prog",badge:"Em andamento",bc:"b-green",
+   progresso:3,meta:10,unidade:"livros",
+   dica:"10 livros no ano é uma vitória real. Reserve 20 min por dia — isso é tudo que precisa.",
+   passos:["Criar lista dos próximos livros","Reservar 20 min diários","5 livros até julho","Registrar cada livro aqui","Completar 10 no ano"]},
+  {id:"cnh",emoji:"🚗",bg:"#FCEEF4",titulo:"Finalizar a CNH",sub:"Próximo passo: agendar aulas práticas esta semana",status:"prog",badge:"Em andamento",bc:"b-green",
+   progresso:30,meta:100,unidade:"%",
+   dica:"Ligue para a autoescola hoje. Esse é o único passo que existe agora.",
+   passos:["Ligar para autoescola e agendar aulas","Completar número mínimo de aulas","Agendar o exame de direção","Tirar a CNH 🎉"]},
+  {id:"certificacao",emoji:"🏅",bg:"#EAF4FB",titulo:"Claude Certified Architect",sub:"Deadline: 5 de agosto de 2026",status:"prog",badge:"Urgente",bc:"b-blue",
+   progresso:0,meta:100,unidade:"%",
+   dica:"Tem data fixa: 5 de agosto. Monte o plano de estudos esta semana e execute sem interrupção.",
+   passos:["Pesquisar estrutura e formato da prova","Montar plano de estudos semanal","Estudar 45 min/dia nos dias úteis","Revisar conteúdo nas semanas finais","Fazer a prova e obter a certificação 🎉"]},
+  {id:"comunidade",emoji:"🤝",bg:"#E4F5EC",titulo:"Melhorar Comunidade de Qualidade",sub:"✓ Marco atingido — foco em novos conteúdos",status:"prog",badge:"Conquistado",bc:"b-green",
+   progresso:0,meta:1,unidade:"iniciativa",
+   dica:"A comunidade já existe e impacta. Agora o foco é crescer — um conteúdo novo por mês já muda o engajamento.",
+   passos:["Mapear oportunidades de novos conteúdos","Publicar 1 novo conteúdo","Explorar novos formatos (workshops, lives)","Engajar membros com novas possibilidades","Avaliar crescimento trimestral"]},
+  {id:"poc",emoji:"🤖",bg:"#E4F5EC",titulo:"POC de IA com produtos Google",sub:"5 módulos: contexto → casos → automação → self healing → relatórios",status:"prog",badge:"Em andamento",bc:"b-green",
+   progresso:0,meta:5,unidade:"módulos",
+   dica:"Comece pelo módulo de contexto de negócio — ele é a base de todos os outros. Defina a arquitetura antes de escrever código.",
+   passos:["Definir escopo e arquitetura","Módulo 1: contexto de negócio","Módulo 2: criar casos de testes","Módulo 3: testes automatizados","Módulo 4: self healing","Módulo 5: relatórios","Documentar e apresentar"]},
+  {id:"skincare",emoji:"✨",bg:"#FCEEF4",titulo:"Skincare diário",sub:"Corpo, cabelo e higiene pós-treino",status:"habit",badge:"Hábito",bc:"b-pink",
+   progresso:null,meta:null,unidade:null,
+   dica:"Rotinas matinal e noturna fixas. Use o checklist da Rotina para não pular.",
+   passos:["Montar kit completo","Definir rotina da manhã","Definir rotina da noite","Nunca pular após treino","30 dias seguidos"]},
+  {id:"ingles",emoji:"🇺🇸",bg:"#EAF4FB",titulo:"Inglês 20 min/dia, 5× por semana",sub:"Horário fixo — sem isso fica para depois",status:"pend",badge:"Pendente",bc:"b-gray",
+   progresso:0,meta:1,unidade:"hábito",
+   dica:"A meta é '20 minutos, todo dia útil, às [seu horário]'. Sem horário fixo vai sempre ficar para depois.",
+   passos:["Escolher método ou app","Definir horário fixo","30 dias seguidos","Aula de conversação até setembro","Manter até dezembro"]},
+  {id:"viagem",emoji:"✈️",bg:"#FCEEF4",titulo:"Realizar 2 viagens nacionais",sub:"Dois destinos dentro do Brasil — com data e orçamento",status:"pend",badge:"Pendente",bc:"b-gray",
+   progresso:0,meta:2,unidade:"viagens",
+   dica:"Duas viagens nacionais bem planejadas valem muito. Defina os destinos e já separe uma parte do dinheiro todo mês.",
+   passos:["Definir destino da 1ª viagem e data","Definir destino da 2ª viagem e data","Calcular orçamento das duas","Separar valor mensal","Comprar passagens com antecedência"]},
+  {id:"plan",emoji:"📅",bg:"#EAF4FB",titulo:"Todo dia 1: planejar o mês",sub:"1 hora, ritual fixo, sem pular",status:"habit",badge:"Hábito",bc:"b-pink",
+   progresso:null,meta:null,unidade:null,
+   dica:"1 hora no dia 1. Revise metas, finanças, agenda e prioridades. Use a aba Planejamento aqui.",
+   passos:["Criar alarme recorrente todo dia 1","Revisar metas mensalmente","Revisar finanças e gastos","Definir 3 prioridades do mês","Manter pelos 12 meses"]},
+];
+
+const TRILHA_FRENTES=[
+  {titulo:"🏅 Certificação Claude Certified Architect",marcos:[
+    "Pesquisar estrutura e pré-requisitos da certificação",
+    "Comprar material e montar plano de estudos até 5 de agosto",
+    "Completar os estudos e fazer a prova",
+    "Obter a certificação Claude Certified Architect 🎉",
+  ]},
+  {titulo:"🤝 Comunidade de Qualidade",marcos:[
+    "Comunidade criada e ativa ✓",
+    "Mapear oportunidades de novos conteúdos",
+    "Publicar 1 novo conteúdo na Comunidade",
+    "Explorar novas possibilidades e formatos",
+  ]},
+  {titulo:"🤖 POC de IA com produtos Google",marcos:[
+    "Definir escopo e arquitetura da POC",
+    "Módulo 1: entender contexto de negócio",
+    "Módulo 2: criar casos de testes",
+    "Módulo 3: escrever testes automatizados",
+    "Módulo 4: rodar testes com self healing",
+    "Módulo 5: gerar relatórios",
+    "Apresentar ou documentar a POC finalizada",
+  ]},
+];
+
+const HAB_HOJE=[
+  {key:"treino",label:"Treino feito",emoji:"💪"},
+  {key:"skincare",label:"Skincare completo",emoji:"✨"},
+  {key:"livro",label:"Li hoje",emoji:"📚"},
+  {key:"ingles",label:"20 min de inglês",emoji:"🇺🇸"},
+  {key:"cozinhei",label:"Cozinhei (sem iFood)",emoji:"🍳"},
+  {key:"agua",label:"Tomei água suficiente",emoji:"💧"},
+];
+
+const WINS_FIXAS=[
+  {emoji:"🤝",titulo:"Comunidade de Qualidade criada",desc:"Iniciativa lançada, membros engajados e conteúdos publicados. Uma comunidade que já existe e impacta.",data:"2026",categoria:"Carreira"},
+  {emoji:"💪",titulo:"64 treinos completados",desc:"Mais da metade do caminho para os 220 dias — e o ano ainda não acabou.",data:"Mai 2026",categoria:"Saúde"},
+  {emoji:"📚",titulo:"3 livros lidos",desc:"Conhecimento acumulado e ritmo de leitura retomado.",data:"Mai 2026",categoria:"Pessoal"},
+  {emoji:"🎯",titulo:"Metas 2026 estruturadas",desc:"Transformou uma lista num sistema real de acompanhamento. Isso já é disciplina.",data:"Jan 2026",categoria:"Pessoal"},
+];
+
+// ─── STORAGE ─────────────────────────────────────────────────────────────────
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch{return d;}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+
+let S={
+  metas: ld('m26_metas', METAS.map(m=>({id:m.id,progresso:m.progresso,passosDone:[]}))),
+  notas: ld('m26_notas',{}),
+  cal:   ld('m26_cal',{}),
+  trilha:ld('m26_trilha',[]),
+  lk:    ld('m26_lk',0),
+  revs:  ld('m26_revs',[]),
+  wins:  ld('m26_wins',[]),
+  habDate: ld('m26_habdate',''),
+  habDone: ld('m26_habdone',[]),
+};
+
+if(S.habDate!==todayStr){S.habDate=todayStr;S.habDone=[];sv('m26_habdate',todayStr);sv('m26_habdone',[]);}
+
+function gst(id){return S.metas.find(s=>s.id===id)||{id,progresso:0,passosDone:[]};}
+function svState(){sv('m26_metas',S.metas);}
+
+// ─── BACKUP / RESTORE ────────────────────────────────────────────────────────
+function exportarDados(){
+  const data={exportado:todayStr,...S};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`metas2026-backup-${todayStr}.json`;
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+function importarDados(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(!confirm('Isso vai substituir todos os seus dados atuais. Confirma?'))return;
+      ['metas','notas','cal','trilha','lk','revs','wins','habDate','habDone'].forEach(k=>{
+        if(data[k]!==undefined){S[k]=data[k];sv('m26_'+k,data[k]);}
+      });
+      renderMetas();renderTrilha();updateUI();renderWins();
+      alert('Dados importados com sucesso!');
+    }catch{alert('Arquivo inválido.');}
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+// ─── UI ──────────────────────────────────────────────────────────────────────
+document.getElementById('nav-date').textContent=today.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});
+
+function calcGeral(){
+  const com=METAS.filter(m=>m.meta!==null);
+  const t=com.reduce((s,m)=>{const st=gst(m.id);const p=st.progresso??m.progresso??0;return s+Math.min(p/m.meta,1);},0);
+  return Math.round((t/com.length)*100);
+}
+function diasFim(){return Math.ceil((new Date(2026,11,31)-today)/86400000);}
+function totalSteps(){return S.metas.reduce((s,m)=>s+(m.passosDone||[]).length,0)+S.trilha.length;}
+
+function updateUI(){
+  const treinoSt=gst('treino');
+  document.getElementById('h-treinos').textContent=treinoSt.progresso??64;
+  document.getElementById('h-poc').textContent=S.lk||0;
+  document.getElementById('lk-val').textContent=S.lk||0;
+  document.getElementById('s-geral').textContent=calcGeral()+'%';
+  document.getElementById('s-dias').textContent=diasFim();
+  document.getElementById('s-steps').textContent=totalSteps();
+  document.getElementById('s-revs').textContent=S.revs.length;
+  const sub=document.getElementById('h-rev-sub');
+  if(!S.revs.length){sub.textContent='Nenhuma feita ainda — faça a primeira!';}
+  else{
+    const dias=Math.floor((today-new Date(S.revs[0].data+'T12:00:00'))/86400000);
+    sub.textContent=dias===0?'Última: hoje ✓':dias===1?'Última: ontem':'Última: há '+dias+' dias'+(dias>=14?' — hora de revisar!':'');
+  }
+}
+
+// ─── TRILHA (acordeão por frente) ────────────────────────────────────────────
+function renderTrilha(){
+  const wrap=document.getElementById('trilha-frentes-wrap');
+  if(!wrap)return;
+
+  // índice global de marcos
+  let globalIdx=0;
+  wrap.innerHTML=TRILHA_FRENTES.map((f,fi)=>{
+    const marcosHTML=f.marcos.map((m,mi)=>{
+      const gi=globalIdx++;
+      const done=S.trilha.includes(gi);
+      return`<div class="marco ${done?'done':''}" onclick="toggleMarco(${gi})">
+        <div class="marco-check"></div><span>${m}</span>
+      </div>`;
+    }).join('');
+    const startIdx=globalIdx-f.marcos.length;
+    const doneCt=f.marcos.filter((_,mi)=>S.trilha.includes(startIdx+mi)).length;
+    return`<div class="trilha-frente" id="tf-${fi}">
+      <div class="trilha-frente-header" onclick="toggleFrente(${fi})">
+        <span class="trilha-frente-titulo">${f.titulo}</span>
+        <span class="trilha-frente-count">${doneCt}/${f.marcos.length}</span>
+        <span class="trilha-frente-chev">▾</span>
+      </div>
+      <div class="trilha-frente-body">${marcosHTML}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleFrente(fi){
+  document.getElementById('tf-'+fi).classList.toggle('open');
+}
+
+function toggleMarco(i){
+  const idx=S.trilha.indexOf(i);
+  if(idx===-1)S.trilha.push(i);else S.trilha.splice(idx,1);
+  sv('m26_trilha',S.trilha);renderTrilha();updateUI();
+}
+
+function salvarLK(){
+  const v=parseInt(document.getElementById('lk-input').value);
+  if(isNaN(v)||v<0)return;
+  S.lk=v;sv('m26_lk',v);
+  document.getElementById('lk-input').value='';updateUI();
+}
+
+// ─── METAS ───────────────────────────────────────────────────────────────────
+let curF='all';
+function setF(f,btn){
+  curF=f;
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderMetas();
+}
+
+function renderMetas(){
+  const list=document.getElementById('metas-list');
+  const q=(document.getElementById('search-metas')?.value||'').toLowerCase().trim();
+
+  const filtered=METAS.filter(m=>{
+    const matchF=curF==='all'||(curF==='prog'&&m.status==='prog')||(curF==='habit'&&m.status==='habit')||(curF==='pend'&&m.status==='pend');
+    const matchQ=!q||m.titulo.toLowerCase().includes(q)||m.sub.toLowerCase().includes(q);
+    return matchF&&matchQ;
+  });
+
+  if(!filtered.length){
+    list.innerHTML=`<div class="empty-state"><div class="empty-state-emoji">🔍</div>Nenhuma meta encontrada para "<strong>${q||curF}</strong>".</div>`;
+    return;
+  }
+
+  list.innerHTML='';
+  filtered.forEach((m,i)=>{
+    const st=gst(m.id);
+    const p=(st.progresso!==null&&st.progresso!==undefined)?st.progresso:(m.progresso||0);
+    const pct=m.meta?Math.min(Math.round((p/m.meta)*100),100):null;
+    const barC=pct>=80?'var(--green)':pct>=50?'var(--amber)':'var(--blue-mid)';
+    const nota=S.notas[m.id]||'';
+    const card=document.createElement('div');
+    card.className='mc';card.id='mc-'+m.id;
+    card.style.animationDelay=(i*30)+'ms';
+    card.innerHTML=`
+      <div class="mc-header" onclick="toggleMC('${m.id}')">
+        <div class="mc-emoji" style="background:${m.bg}">${m.emoji}</div>
+        <div><div class="mc-title">${m.titulo}</div><div class="mc-sub">${m.sub}</div></div>
+        ${pct!==null?`<div class="mc-prog-mini"><div class="mc-prog-pct">${pct}%</div><div class="mc-prog-bar"><div class="mc-prog-fill" style="width:${pct}%;background:${barC}"></div></div></div>`:'<div></div>'}
+        <span class="badge ${m.bc}">${m.badge}</span>
+        <span class="mc-chev">▾</span>
+      </div>
+      <div class="mc-body">
+        <div class="mc-dica">💡 <span>${m.dica}</span></div>
+        <div class="mc-grid">
+          ${pct!==null?`<div>
+            <div class="mc-sec-label">Progresso</div>
+            <div class="prog-nums"><div class="prog-big">${p}</div><div class="prog-of">de ${m.meta} ${m.unidade}</div></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${barC}"></div></div>
+            <div class="prog-pct-label">${pct}% concluído</div>
+            <div class="upd-row">
+              <input class="upd-input" type="number" id="upd-${m.id}" placeholder="Novo valor..." min="0"/>
+              <button class="upd-btn" onclick="updP('${m.id}')">Salvar</button>
+            </div>
+          </div>`:'<div></div>'}
+          <div>
+            <div class="mc-sec-label">Próximos passos</div>
+            <ul class="steps">
+              ${m.passos.map((s,pi)=>{const done=(st.passosDone||[]).includes(pi);
+                return`<li class="step ${done?'done':''}" onclick="toggleStep('${m.id}',${pi})">
+                  <div class="step-ck"></div><span class="step-txt">${s}</span>
+                </li>`;}).join('')}
+            </ul>
+          </div>
+          <div style="grid-column:1/-1">
+            <div class="mc-sec-label">Notas</div>
+            <textarea class="nota-area" id="nota-${m.id}" placeholder="Reflexões, próximos passos...">${nota}</textarea>
+            <div class="nota-row">
+              <button class="nota-save" onclick="svNota('${m.id}')">Salvar nota</button>
+              <span class="nota-ok" id="ok-${m.id}">✓ Salvo</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    list.appendChild(card);
+  });
+  updateUI();
+}
+
+function toggleMC(id){document.getElementById('mc-'+id).classList.toggle('open');}
+
+function updP(id){
+  const v=parseInt(document.getElementById('upd-'+id).value);
+  if(isNaN(v)||v<0)return;
+  // sync treino com calendário
+  if(id==='treino'){
+    const calCount=Object.values(S.cal).filter(d=>d.treino).length;
+    if(v<calCount&&!confirm(`O calendário já tem ${calCount} treinos marcados. Quer sobrescrever com ${v}?`))return;
+  }
+  let st=S.metas.find(s=>s.id===id);
+  if(!st){st={id,progresso:v,passosDone:[]};S.metas.push(st);}else st.progresso=v;
+  svState();document.getElementById('upd-'+id).value='';
+  renderMetas();setTimeout(()=>{const c=document.getElementById('mc-'+id);if(c)c.classList.add('open');},40);
+}
+
+function toggleStep(id,pi){
+  let st=S.metas.find(s=>s.id===id);
+  if(!st){st={id,progresso:null,passosDone:[]};S.metas.push(st);}
+  if(!st.passosDone)st.passosDone=[];
+  const i=st.passosDone.indexOf(pi);
+  if(i===-1)st.passosDone.push(pi);else st.passosDone.splice(i,1);
+  svState();renderMetas();
+  setTimeout(()=>{const c=document.getElementById('mc-'+id);if(c)c.classList.add('open');},40);
+}
+
+function svNota(id){
+  S.notas[id]=document.getElementById('nota-'+id).value;
+  sv('m26_notas',S.notas);
+  const el=document.getElementById('ok-'+id);
+  el.style.opacity='1';setTimeout(()=>el.style.opacity='0',2000);
+}
+
+// ─── HÁBITOS ─────────────────────────────────────────────────────────────────
+function renderHabs(){
+  const list=document.getElementById('hab-list');
+  if(!list)return;
+  list.innerHTML=HAB_HOJE.map(h=>{
+    const done=S.habDone.includes(h.key);
+    let streak=0;
+    for(let i=0;i<60;i++){
+      const d=new Date(today);d.setDate(d.getDate()-i);
+      const k=d.toISOString().slice(0,10);
+      if((S.cal[k]||{})[h.key])streak++;else if(i>0)break;
+    }
+    return`<div class="hab-item ${done?'done':''}" onclick="toggleHab('${h.key}')">
+      <div class="hab-ck"></div>
+      <span class="hab-emoji">${h.emoji}</span>
+      <span>${h.label}</span>
+      ${streak>1?`<span class="hab-streak">${streak}🔥</span>`:''}
+    </div>`;
+  }).join('');
+}
+
+function toggleHab(key){
+  const i=S.habDone.indexOf(key);
+  if(i===-1)S.habDone.push(key);else S.habDone.splice(i,1);
+  sv('m26_habdone',S.habDone);
+  if(!S.cal[todayStr])S.cal[todayStr]={};
+  S.cal[todayStr][key]=S.habDone.includes(key);
+  sv('m26_cal',S.cal);
+  if(key==='treino'){
+    const count=Object.values(S.cal).filter(d=>d.treino).length;
+    let st=S.metas.find(s=>s.id==='treino');
+    if(!st){st={id:'treino',progresso:count,passosDone:[]};S.metas.push(st);}
+    else st.progresso=count;
+    svState();
+  }
+  renderHabs();renderCalendar();updateUI();
+}
+
+// ─── CALENDÁRIO ──────────────────────────────────────────────────────────────
+let calY=today.getFullYear(),calM=today.getMonth();
+function calNav(d){calM+=d;if(calM<0){calM=11;calY--;}if(calM>11){calM=0;calY++;}renderCalendar();}
+function renderCalendar(){
+  document.getElementById('cal-title').textContent=MESES[calM]+' '+calY;
+  const g=document.getElementById('cal-grid');
+  g.innerHTML=DOW.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  const first=new Date(calY,calM,1).getDay();
+  const days=new Date(calY,calM+1,0).getDate();
+  const prev=new Date(calY,calM,0).getDate();
+  for(let i=0;i<first;i++)g.innerHTML+=`<div class="cal-d out">${prev-first+1+i}</div>`;
+  for(let d=1;d<=days;d++){
+    const ds=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dd=S.cal[ds]||{};
+    const iT=ds===todayStr;
+    let cls='cal-d'+(iT?' today':'')+(dd.treino?' has-t':'');
+    g.innerHTML+=`<div class="${cls}" onclick="abrirCalDia('${ds}')">${d}${dd.nota&&!dd.treino?'<div class="cal-d-dot"></div>':''}</div>`;
+  }
+  const rem=42-first-days;
+  for(let d=1;d<=Math.min(rem,7);d++)g.innerHTML+=`<div class="cal-d out">${d}</div>`;
+}
+
+function abrirCalDia(ds){
+  const date=new Date(ds+'T12:00:00');
+  document.getElementById('cal-modal-date').textContent=date.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const dd=S.cal[ds]||{};
+  const items=[
+    {key:'treino',label:'💪 Treino feito'},
+    {key:'skincare',label:'✨ Skincare completo'},
+    {key:'livro',label:'📚 Li hoje'},
+    {key:'ingles',label:'🇺🇸 20 min de inglês'},
+    {key:'cozinhei',label:'🍳 Cozinhei (sem iFood)'},
+    {key:'agua',label:'💧 Tomei água suficiente'},
+  ];
+  document.getElementById('cal-check-list').innerHTML=items.map(it=>
+    `<li class="cal-check-item ${dd[it.key]?'on':''}" onclick="toggleCalItem('${ds}','${it.key}')">
+      <div class="c-ck"></div><span>${it.label}</span>
+    </li>`).join('');
+  document.getElementById('cal-modal').classList.add('open');
+}
+
+function toggleCalItem(ds,key){
+  if(!S.cal[ds])S.cal[ds]={};
+  S.cal[ds][key]=!S.cal[ds][key];
+  sv('m26_cal',S.cal);
+  if(key==='treino'){
+    const count=Object.values(S.cal).filter(d=>d.treino).length;
+    let st=S.metas.find(s=>s.id==='treino');
+    if(!st){st={id:'treino',progresso:count,passosDone:[]};S.metas.push(st);}
+    else st.progresso=count;
+    svState();
+  }
+  abrirCalDia(ds);renderCalendar();updateUI();
+}
+
+function fecharCalModal(){document.getElementById('cal-modal').classList.remove('open');}
+
+// ─── PLANEJAMENTO ────────────────────────────────────────────────────────────
+const PLAN_SECS=[
+  {k:'foco',l:'🎯 Foco principal do mês',p:'Sua prioridade número 1...'},
+  {k:'carreira',l:'🚀 Trilha de carreira',p:'Certificação: quantas horas? POC: qual módulo?'},
+  {k:'habitos',l:'🔁 Hábitos a manter',p:'Treino, skincare, inglês...'},
+  {k:'financas',l:'💰 Finanças',p:'Quanto vai guardar? Algum gasto planejado?'},
+  {k:'leitura',l:'📚 Leitura',p:'Qual livro este mês?'},
+  {k:'saude',l:'🏃 Saúde e bem-estar',p:'Treinos, alimentação, sono...'},
+  {k:'reflexao',l:'💭 Reflexão do mês anterior',p:'O que funcionou? O que mudaria?'},
+  {k:'intencao',l:'✨ Palavra ou intenção',p:'Uma palavra que guia este mês...'},
+];
+let planM=today.getMonth();
+function renderPlan(){
+  document.getElementById('plan-mes-label').textContent=MESES[planM]+' 2026';
+  const nav=document.getElementById('plan-month-nav');
+  nav.innerHTML=MESES.map((m,i)=>`<button class="plan-m-btn ${i===planM?'on':''}" onclick="setPlanM(${i})">${m.slice(0,3)}</button>`).join('');
+  const g=document.getElementById('plan-grid');g.innerHTML='';
+  PLAN_SECS.forEach(sec=>{
+    const val=ld(`m26_p_${planM}_${sec.k}`,'');
+    const c=document.createElement('div');c.className='plan-card';
+    c.innerHTML=`<div class="plan-card-title">${sec.l}</div>
+      <textarea class="plan-ta" id="p-${planM}-${sec.k}" placeholder="${sec.p}">${val}</textarea>
+      <button class="plan-save" onclick="svPlan(${planM},'${sec.k}')">Salvar</button>`;
+    g.appendChild(c);
+  });
+}
+function setPlanM(m){planM=m;renderPlan();}
+function svPlan(m,k){sv(`m26_p_${m}_${k}`,document.getElementById(`p-${m}-${k}`).value);renderPlan();}
+
+// ─── REVISÕES ────────────────────────────────────────────────────────────────
+function abrirRev(){
+  document.getElementById('rev-modal-data').textContent=today.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  ['avancei','travou','ajuste','prio'].forEach(k=>document.getElementById('mq-'+k).value='');
+  document.getElementById('rev-modal').classList.add('open');
+}
+function fecharRev(){document.getElementById('rev-modal').classList.remove('open');}
+function salvarRev(){
+  const r={id:Date.now(),data:todayStr,
+    avancei:document.getElementById('mq-avancei').value.trim(),
+    travou:document.getElementById('mq-travou').value.trim(),
+    ajuste:document.getElementById('mq-ajuste').value.trim(),
+    prio:document.getElementById('mq-prio').value.trim()};
+  if(!r.avancei&&!r.travou&&!r.ajuste&&!r.prio){fecharRev();return;}
+  S.revs.unshift(r);sv('m26_revs',S.revs);
+  fecharRev();updateUI();renderRevPage();
+}
+function deletarRev(id,e){
+  e.stopPropagation();
+  if(!confirm('Apagar esta revisão?'))return;
+  S.revs=S.revs.filter(r=>r.id!==id);sv('m26_revs',S.revs);
+  updateUI();renderRevPage();
+}
+function toggleRevCard(id){document.getElementById('rc-'+id).classList.toggle('open');}
+
+function renderRevPage(){
+  const el=document.getElementById('rev-stats');
+  if(!el)return;
+  const total=S.revs.length;
+  const dias=total?Math.floor((today-new Date(S.revs[0].data+'T12:00:00'))/86400000):null;
+  let streak=0;
+  for(let i=0;i<S.revs.length-1;i++){
+    const a=new Date(S.revs[i].data+'T12:00:00'),b=new Date(S.revs[i+1].data+'T12:00:00');
+    if(Math.floor((a-b)/86400000)<=17)streak++;else break;
+  }
+  if(total>0)streak++;
+  el.innerHTML=`
+    <div class="rev-stat-card"><div class="rev-stat-label">Total</div><div class="rev-stat-val">${total}</div><div class="rev-stat-sub">de 24 planejadas</div></div>
+    <div class="rev-stat-card"><div class="rev-stat-label">Última</div><div class="rev-stat-val">${dias!==null?dias+'d':'—'}</div><div class="rev-stat-sub">${dias===null?'nenhuma ainda':dias===0?'hoje!':dias===1?'ontem':dias+' dias atrás'}</div></div>
+    <div class="rev-stat-card"><div class="rev-stat-label">Consistência</div><div class="rev-stat-val">${streak}</div><div class="rev-stat-sub">revisões no prazo</div></div>`;
+
+  const tl=document.getElementById('rev-timeline');
+  if(!S.revs.length){
+    tl.innerHTML=`<div class="rev-vazia"><div class="rev-vazia-emoji">🌱</div><div class="rev-vazia-title">Nenhuma revisão ainda</div><div class="rev-vazia-sub">A primeira leva 15 minutos e muda como você enxerga o mês.</div></div>`;
+    return;
+  }
+  tl.innerHTML=S.revs.map((r,i)=>{
+    const df=new Date(r.data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    return`<div class="rev-entry" style="animation-delay:${i*40}ms">
+      <div class="rev-dot"></div>
+      <div class="rev-card" id="rc-${r.id}">
+        <div class="rev-card-header" onclick="toggleRevCard(${r.id})">
+          <div style="flex:1;min-width:0;">
+            <div class="rev-card-date">${df}</div>
+            ${r.prio?`<div class="rev-card-prio">⚡ ${r.prio}</div>`:''}
+            ${r.avancei?`<div class="rev-card-prev">${r.avancei.slice(0,100)}${r.avancei.length>100?'…':''}</div>`:''}
+          </div>
+          <span class="rev-chev">▾</span>
+        </div>
+        <div class="rev-card-body">
+          <div class="rev-campos">
+            ${r.prio?`<div class="rev-campo full"><div class="rev-campo-label">⚡ Prioridade número 1</div><div class="rev-campo-txt">${r.prio}</div></div>`:''}
+            ${r.avancei?`<div class="rev-campo"><div class="rev-campo-label">🎯 O que avancei</div><div class="rev-campo-txt">${r.avancei}</div></div>`:''}
+            ${r.travou?`<div class="rev-campo"><div class="rev-campo-label">🚧 O que travou</div><div class="rev-campo-txt">${r.travou}</div></div>`:''}
+            ${r.ajuste?`<div class="rev-campo"><div class="rev-campo-label">🔧 O que ajustar</div><div class="rev-campo-txt">${r.ajuste}</div></div>`:''}
+          </div>
+          <div class="rev-card-actions"><button class="rev-del" onclick="deletarRev(${r.id},event)">Apagar</button></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── CONQUISTAS + CONFETE ────────────────────────────────────────────────────
+function lancarConfete(){
+  const cores=['#C4547A','#1B4F72','#F5C6D8','#2E86C1','#fff','#FFD700'];
+  for(let i=0;i<60;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='confetti-piece';
+      el.style.left=Math.random()*100+'vw';
+      el.style.background=cores[Math.floor(Math.random()*cores.length)];
+      el.style.width=(Math.random()*10+6)+'px';
+      el.style.height=(Math.random()*10+6)+'px';
+      el.style.borderRadius=Math.random()>0.5?'50%':'2px';
+      el.style.animationDuration=(Math.random()*1.5+2)+'s';
+      el.style.animationDelay=(Math.random()*0.5)+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),3500);
+    },i*25);
+  }
+}
+
+function renderWins(){
+  const total=WINS_FIXAS.length+S.wins.length;
+  const el=document.getElementById('wins-count');
+  if(el)el.textContent=total;
+  const grid=document.getElementById('wins-grid');
+  if(!grid)return;
+  const fixasHTML=WINS_FIXAS.map((w,i)=>`
+    <div class="win-card" style="animation-delay:${i*50}ms">
+      <span class="win-emoji">${w.emoji}</span>
+      <div class="win-titulo">${w.titulo}</div>
+      <div class="win-desc">${w.desc}</div>
+      <div class="win-meta"><span class="win-data">${w.data}</span><span class="win-badge">✓ ${w.categoria}</span></div>
+    </div>`).join('');
+  const userHTML=S.wins.map((w,i)=>`
+    <div class="win-card user-added" style="animation-delay:${(WINS_FIXAS.length+i)*50}ms">
+      <button class="win-del" onclick="delWin(${w.id},event)">×</button>
+      <span class="win-emoji">🏆</span>
+      <div class="win-titulo">${w.titulo}</div>
+      <div class="win-desc">${w.desc||'Registrado por você.'}</div>
+      <div class="win-meta">
+        <span class="win-data">${new Date(w.data+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'})}</span>
+        <span class="win-badge">✓ Sua conquista</span>
+      </div>
+    </div>`).join('');
+  grid.innerHTML=fixasHTML+userHTML;
+}
+
+function addWin(){
+  const t=document.getElementById('win-titulo-input').value.trim();
+  const d=document.getElementById('win-desc-input').value.trim();
+  if(!t)return;
+  S.wins.unshift({id:Date.now(),titulo:t,desc:d,data:todayStr});
+  sv('m26_wins',S.wins);
+  document.getElementById('win-titulo-input').value='';
+  document.getElementById('win-desc-input').value='';
+  lancarConfete();
+  renderWins();
+}
+
+function delWin(id,e){
+  e.stopPropagation();
+  if(!confirm('Remover esta conquista?'))return;
+  S.wins=S.wins.filter(w=>w.id!==id);sv('m26_wins',S.wins);renderWins();
+}
+
+// ─── BANNER DIA 1 ────────────────────────────────────────────────────────────
+function checkBannerDia1(){
+  if(today.getDate()!==1)return;
+  if(today.getHours()<8)return; // só depois das 8h
+  const chave=`m26_planban_${today.getFullYear()}_${today.getMonth()}`;
+  if(ld(chave,false))return;
+  document.getElementById('plan-banner-mes').textContent=MESES[today.getMonth()];
+  setTimeout(()=>document.getElementById('plan-banner').classList.add('show'),1200);
+}
+function dispensarBanner(){
+  sv(`m26_planban_${today.getFullYear()}_${today.getMonth()}`,true);
+  document.getElementById('plan-banner').classList.remove('show');
+}
+function irParaPlano(){
+  dispensarBanner();
+  go('plan',document.querySelectorAll('.nav-tab')[2]);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─── NAVEGAÇÃO ───────────────────────────────────────────────────────────────
+function go(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pg-'+name).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(name==='rotina'){renderCalendar();renderHabs();}
+  if(name==='plan')renderPlan();
+  if(name==='rev')renderRevPage();
+  if(name==='wins')renderWins();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+renderMetas();
+renderTrilha();
+renderWins();
+checkBannerDia1();
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
